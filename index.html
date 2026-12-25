@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151f"><title>DevDeck — Portable Developer Toolbox</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">⌘</span><span><b>DevDeck</b><small>PORTABLE TOOLBOX</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="all"><span>▦</span> All tools <em id="totalCount">349</em></button>
+    <button class="nav-item" data-view="favorites"><span>☆</span> Favorites</button>
+    <button class="nav-item" data-view="terminal"><span>⌁</span> Terminal</button>
+    <button class="nav-item" data-view="snippets"><span>▤</span> Snippets</button>
+    <button class="nav-item" data-view="editor"><span>⌨</span> Code editor</button>
+    <button class="nav-item" data-view="files"><span>⇧</span> File lab</button>
+    <div class="side-label">LANGUAGES & CATEGORIES</div>
+    <nav id="categoryNav"></nav>
+    <div class="sidebar-foot"><span class="pulse"></span> Offline-ready <small>Local-first · No account</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Workspace <span>/</span> <b id="crumbName">All tools</b></div>
+      <div class="top-actions"><span class="kbd-hint">⌘ K</span><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="avatar">D</button></div>
+    </header>
+    <section class="hero" id="hero">
+      <div><div class="eyebrow"><span class="pulse"></span> YOUR POCKET DEV ENVIRONMENT</div>
+      <h1>Build faster.<br><span>Stay in flow.</span></h1>
+      <p>349+ practical developer utilities, one portable workspace. Runs locally in your browser with no build step.</p></div>
+      <div class="hero-art"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="terminal-mini"><div><i></i><i></i><i></i><span>devdeck — local</span></div><code><b>$</b> npm run build<br><b class="ok">✓</b> ready in 240ms<br><b>$</b> ship_it()</code></div></div>
+    </section>
+    <section class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search 349 tools, commands, snippets…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <select id="categorySelect" aria-label="Filter category"><option value="all">All categories</option></select>
+      <div class="view-toggle"><button class="selected" id="gridView" title="Grid view">▦</button><button id="listView" title="List view">☷</button></div>
+    </section>
+    <section class="section-head"><div><div class="eyebrow" id="sectionEyebrow">THE TOOLBOX</div><h2 id="sectionTitle">Explore tools <span id="shownCount">349</span></h2></div><span class="subtle" id="sectionHint">Select a tool to open its standalone mini-app</span></section>
+    <section id="toolGrid" class="tool-grid"></section>
+    <section id="workspace" class="workspace hidden">
+      <div class="workspace-head"><div><button class="back-btn" id="backBtn">← All tools</button><h2 id="toolTitle">Tool</h2><p id="toolDescription"></p></div><button class="favorite-btn" id="toolFavorite">☆ Save</button></div>
+      <div id="toolBody" class="tool-body"></div>
+    </section>
+    <section id="terminalView" class="workspace hidden">
+      <div class="workspace-head"><div><div class="eyebrow">LOCAL PYTHON CONSOLE</div><h2>Python terminal</h2><p>Write Python code and run it inside a restricted Docker container. Docker is required; DevDeck never falls back to host execution.</p></div></div>
+      <div class="terminal-window"><div class="terminal-bar"><i></i><i></i><i></i><span>devdeck — Python</span></div><pre id="terminalOutput" class="terminal-output">Docker-isolated Python runner. Install Docker Desktop and run: docker pull python:3.13-alpine
+Example: print("Hello from DevDeck")</pre><form id="terminalForm"><span>&gt;&gt;&gt;</span><textarea id="terminalInput" rows="5" autocomplete="off" spellcheck="false" placeholder="print('Hello, DevDeck!')"></textarea><button>Run Python</button></form></div>
+      <p class="notice">Runs Python code only through the local Python interpreter. Run only code you trust: Python code can access files and resources available to your user account. The runner has a short timeout and is bound to localhost.</p>
+    </section>
+    <section id="editorView" class="workspace hidden">
+      <div class="workspace-head"><div><div class="eyebrow">LOCAL CODE WORKSPACE</div><h2>Code editor</h2><p>Edit files in-browser, preview HTML, and download your work.</p></div></div>
+      <div class="editor-toolbar">
+        <select id="editorLanguage" aria-label="Editor language"><option value="html">HTML</option><option value="css">CSS</option><option value="javascript">JavaScript</option><option value="python">Python</option><option value="sql">SQL</option><option value="json">JSON</option><option value="text">Text</option></select>
+        <input id="editorFilename" value="index.html" aria-label="Filename">
+        <button class="action secondary" id="editorOpen">Open file</button><input type="file" id="editorFileInput" hidden>
+        <button class="action secondary" id="editorPreview">Preview HTML</button>
+        <button class="action" id="editorDownload">Download file</button>
+      </div>
+      <textarea id="codeEditor" class="code-editor" spellcheck="false"><!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Hello DevDeck</title></head>
+<body><h1>Hello, developer.</h1></body>
+</html></textarea>
+      <div class="editor-status"><span id="editorStatus">Ready · local browser editor</span><span id="editorLines">5 lines</span></div>
+      <iframe id="editorPreviewFrame" class="editor-preview hidden" sandbox=""></iframe>
+    </section>
+    <section id="filesView" class="workspace hidden">
+      <div class="workspace-head"><div><div class="eyebrow">LOCAL FILE UTILITIES</div><h2>File lab</h2><p>Read text-based files, inspect metadata, transform content, and download results.</p></div></div>
+      <div class="file-drop" id="fileDrop"><strong>Drop a file here</strong><span>or choose a local text file (HTML, CSS, JS, PY, SQL, JSON, CSV, TXT, MD)</span><input type="file" id="fileInput" accept=".html,.htm,.css,.js,.mjs,.py,.sql,.json,.csv,.tsv,.txt,.md,.xml,.yml,.yaml,.toml"></div>
+      <div class="file-meta" id="fileMeta">No file loaded yet.</div>
+      <textarea id="fileContent" class="file-editor" placeholder="File contents will appear here. You can also paste text…"></textarea>
+      <div class="actions"><button class="action" id="fileDownload">Download edited file</button><button class="action secondary" id="fileCopy">Copy contents</button><button class="action secondary" id="fileClear">Clear</button></div>
+      <p class="notice">Files are read locally in your browser. Nothing is uploaded to a server by this page.</p>
+    </section>
+    <section id="snippetsView" class="workspace hidden">
+      <div class="workspace-head"><div><div class="eyebrow">QUICK START</div><h2>Platform snippets</h2><p>Copy a launcher command for your operating system.</p></div></div>
+      <div class="snippet-grid">
+        <article class="snippet"><h3>Windows</h3><p>Double-click <code>start-windows.bat</code> or run:</p><pre>py server.py</pre></article>
+        <article class="snippet"><h3>macOS</h3><p>Run the Mac launcher (Intel + Apple Silicon):</p><pre>./start-macos.command</pre><p>Compatibility check:</p><pre>./check-macos.command</pre></article>
+        <article class="snippet"><h3>Linux</h3><p>Make executable once, then run:</p><pre>chmod +x start-unix.sh && ./start-unix.sh</pre></article>
+        <article class="snippet"><h3>Termux</h3><p>Install Python, then:</p><pre>pkg install python<br>python server.py</pre></article>
+        <article class="snippet"><h3>Python server</h3><p>Serves the app on localhost (8765–8795).</p><pre>python server.py</pre></article>
+      </div>
+    </section>
+    <footer>DEVDECK <span>·</span> Portable by design <span>·</span> Made with HTML, CSS, JS & Python</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="tools.js"></script><script src="app.js"></script>
+</body></html>
